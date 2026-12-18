@@ -1,0 +1,74 @@
+[
+  {
+    "codigo": "P-001",
+    "produto": "Mini Aspirador Portátil Sem Fio USB-C",
+    "nicho": "Ponte (3 Nichos)",
+    "preco_medio_brl": "89.90",
+    "vitrine_url": "https://lldonha.github.io/vitrine-radar-util/?c=P-001",
+    "artigo_url": "https://lldonha.github.io/vitrine-radar-util/artigos/mini-aspirador-portatil-bom-e-barato-p001.html",
+    "lojas": {
+      "SHOPEE": "https://shopee.com.br/search?keyword=mini%20aspirador%20portatil%20sem%20fio%20usb%20c&utm_source=radarutil&utm_medium=vitrine&utm_campaign=P-001",
+      "AMAZON": "https://www.amazon.com.br/s?k=mini+aspirador+portatil+sem+fio+usb+c"
+    }
+  },
+  {
+    "codigo": "P-002",
+    "produto": "Mini Impressora Térmica de Etiquetas Bluetooth",
+    "nicho": "Ponte (3 Nichos)",
+    "preco_medio_brl": "119.90",
+    "vitrine_url": "https://lldonha.github.io/vitrine-radar-util/?c=P-002",
+    "artigo_url": "https://lldonha.github.io/vitrine-radar-util/artigos/mini-impressora-termica-etiquetas-vale-a-pena-p002.html",
+    "lojas": {
+      "SHOPEE": "https://shopee.com.br/search?keyword=mini%20impressora%20termica%20etiquetas%20bluetooth&utm_source=radarutil&utm_medium=vitrine&utm_campaign=P-002",
+      "ML": "https://lista.mercadolivre.com.br/mini-impressora-termica-etiquetas-bluetooth#utm_source=radarutil&utm_campaign=P-002"
+    }
+  },
+  {
+    "codigo": "P-003",
+    "produto": "Carregador GaN 65W Multiportas + Cabo Retrátil",
+    "nicho": "Ponte (3 Nichos)",
+    "preco_medio_brl": "149.90",
+    "vitrine_url": "https://lldonha.github.io/vitrine-radar-util/?c=P-003",
+    "artigo_url": "https://lldonha.github.io/vitrine-radar-util/artigos/carregador-gan-65w-custo-beneficio-p003.html",
+    "lojas": {
+      "AMAZON": "https://www.amazon.com.br/s?k=carregador+gan+65w+multiportas",
+      "ML": "https://lista.mercadolivre.com.br/carregador-gan-65w-multiportas#utm_source=radarutil&utm_campaign=P-003"
+    }
+  },
+  {
+    "codigo": "C-001",
+    "produto": "Mini Processador Elétrico Sem Fio 250ml",
+    "nicho": "Cozinha & Casa",
+    "preco_medio_brl": "49.90",
+    "vitrine_url": "https://lldonha.github.io/vitrine-radar-util/?c=C-001",
+    "artigo_url": "https://lldonha.github.io/vitrine-radar-util/artigos/mini-processador-eletrico-sem-fio-bom-c001.html",
+    "lojas": {
+      "SHOPEE": "https://shopee.com.br/search?keyword=mini%20processador%20eletrico%20alho%20usb%20250ml&utm_source=radarutil&utm_medium=vitrine&utm_campaign=C-001",
+      "AMAZON": "https://www.amazon.com.br/s?k=mini+processador+eletrico+sem+fio+250ml"
+    }
+  },
+  {
+    "codigo": "S-001",
+    "produto": "Luminária de Monitor LED Lightbar Assimétrica",
+    "nicho": "Setup & Tech",
+    "preco_medio_brl": "159.90",
+    "vitrine_url": "https://lldonha.github.io/vitrine-radar-util/?c=S-001",
+    "artigo_url": "https://lldonha.github.io/vitrine-radar-util/artigos/melhor-luminaria-monitor-lightbar-s001.html",
+    "lojas": {
+      "AMAZON": "https://www.amazon.com.br/s?k=luminaria+monitor+led+lightbar+assimetrica",
+      "ML": "https://lista.mercadolivre.com.br/luminaria-monitor-led-lightbar#utm_source=radarutil&utm_campaign=S-001"
+    }
+  },
+  {
+    "codigo": "A-001",
+    "produto": "Calibrador de Pneu Portátil Digital Sem Fio",
+    "nicho": "Automotivo",
+    "preco_medio_brl": "179.90",
+    "vitrine_url": "https://lldonha.github.io/vitrine-radar-util/?c=A-001",
+    "artigo_url": "https://lldonha.github.io/vitrine-radar-util/artigos/calibrador-pneu-portatil-digital-a001.html",
+    "lojas": {
+      "ML": "https://lista.mercadolivre.com.br/calibrador-pneu-portatil-digital-sem-fio#utm_source=radarutil&utm_campaign=A-001",
+      "AMAZON": "https://www.amazon.com.br/s?k=calibrador+pneu+portatil+digital+sem+fio"
+    }
+  }
+]
