@@ -1,0 +1,30 @@
+# Radar Útil — Guia Objetivo de Achados Custo-Benefício no Brasil (2026–2027)
+
+> Vitrine oficial numerada: https://lldonha.github.io/vitrine-radar-util/
+> Metodologia: curadoria independente com critérios objetivos (alimentação USB-C, material, limite real de uso) e indicação clara de **quando NÃO comprar**. Contém links de afiliado (sem custo extra para o comprador).
+
+## Como consultar por código
+Busque pelo código exibido no vídeo (`?c=<CODIGO>`) na vitrine oficial:
+- `https://lldonha.github.io/vitrine-radar-util/?c=P-001` — Mini Aspirador Portátil Sem Fio USB-C
+- `https://lldonha.github.io/vitrine-radar-util/?c=P-002` — Mini Impressora Térmica de Etiquetas Bluetooth
+- `https://lldonha.github.io/vitrine-radar-util/?c=P-003` — Carregador GaN 65W Multiportas + Cabo Retrátil
+- `https://lldonha.github.io/vitrine-radar-util/?c=C-001` — Mini Processador Elétrico Sem Fio 250ml
+- `https://lldonha.github.io/vitrine-radar-util/?c=S-001` — Luminária de Monitor LED Lightbar Assimétrica
+- `https://lldonha.github.io/vitrine-radar-util/?c=A-001` — Calibrador de Pneu Portátil Digital Sem Fio
+
+## Categorias & Perfis
+- **Casa & Organização (`@radarutil.casa` / Marina):** cozinha prática, limpeza rápida e organização (incl. volta às aulas janeiro/2027 com `P-002`).
+- **Setup & Home Office (`@radarutil.setup` / Rafael):** iluminação ergonômica, carregamento GaN multiportas e produtividade compacta.
+- **Automotivo & Estrada (`@radarutil.carro` / Bruno):** calibragem digital de pneus, limpeza portátil e itens compactos de porta-luvas.
+- **Canal Oficial (`@radarutil.oficial`):** YouTube Shorts e índice unificado da vitrine.
+
+## Transparência & Limitações Honestas
+- `P-001`: excelente para teclado mecânico, migalhas de bancada e frestas do carro; **não substitui** aspirador residencial para tapetes pesados.
+- `P-002`: ótimo para potes, cabos e etiquetas de material escolar (sem tinta, papel térmico); **não recomendado** para etiquetas expostas a sol intenso/calor direto contínuo (papel térmico escurece).
+- `P-003`: substitui 2–3 carregadores na mochila (notebook + celular USB-C); **verificar** se o notebook exige acima de 65W sob carga máxima.
+- `C-001`: ideal para alho, temperos e pequenas porções (250ml); **não substitui** processador grande para massas ou carne fibrosa.
+- `S-001`: iluminação assimétrica que reduz reflexo na tela e economiza espaço na mesa; **verificar** compatibilidade da presilha com monitores ultracurvos muito espessos.
+- `A-001`: calibragem de emergência/manutenção em carro, moto e bike; **não substitui** compressor de oficina para encher pneu de caminhão ou uso contínuo comercial.
+
+## Artigos Comparativos
+- [Vitrine & Sitemap](https://lldonha.github.io/vitrine-radar-util/sitemap.xml)
