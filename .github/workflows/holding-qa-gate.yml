@@ -1,0 +1,138 @@
+name: Vitrine SEO/GEO QA Gate
+
+on:
+  push:
+    branches: [main, master, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  seo-geo-qa:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate JSON, static JSON-LD, secrets and SEO/GEO files
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import sys
+
+          root = Path(".").resolve()
+          ignored_dirs = {".git", "node_modules", ".venv", "venv", "__pycache__", ".pytest_cache"}
+          secret_patterns = (
+              ("LEAKED_GOOGLE_API_KEY", re.compile(r"AIzaSy[A-Za-z0-9_-]{33}")),
+              ("LEAKED_GITHUB_PAT", re.compile(r"ghp_[A-Za-z0-9]{36}")),
+              ("LEAKED_ANTHROPIC_KEY", re.compile(r"sk-ant-api03-[A-Za-z0-9_-]{40,}")),
+          )
+          json_ld_re = re.compile(
+              r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+              re.IGNORECASE | re.DOTALL,
+          )
+          suffixes = {".html", ".json", ".md", ".txt", ".xml", ".js", ".ts", ".css", ".yml", ".yaml", ".py"}
+
+          def collect_ld_types(node, out):
+              if isinstance(node, dict):
+                  t = node.get("@type")
+                  if isinstance(t, str):
+                      out.add(t)
+                  elif isinstance(t, list):
+                      out.update(i for i in t if isinstance(i, str))
+                  for v in node.values():
+                      if isinstance(v, (dict, list)):
+                          collect_ld_types(v, out)
+              elif isinstance(node, list):
+                  for i in node:
+                      collect_ld_types(i, out)
+
+          violations = []
+          advisories = []
+          files_scanned = 0
+          ld_types = set()
+
+          for cur_dir, dirnames, filenames in os.walk(root):
+              dirnames[:] = sorted(d for d in dirnames if d not in ignored_dirs)
+              cur = Path(cur_dir)
+              for fname in sorted(filenames):
+                  fpath = cur / fname
+                  rel = fpath.relative_to(root).as_posix()
+                  suffix = fpath.suffix.lower()
+                  if suffix not in suffixes:
+                      continue
+                  try:
+                      if fpath.stat().st_size > 1_500_000:
+                          continue
+                      text = fpath.read_text(encoding="utf-8", errors="ignore")
+                  except OSError:
+                      continue
+                  files_scanned += 1
+                  for code, pat in secret_patterns:
+                      if pat.search(text):
+                          violations.append(f"{code}: {rel}")
+                  if suffix == ".json":
+                      try:
+                          json.loads(text)
+                      except json.JSONDecodeError as exc:
+                          violations.append(f"INVALID_JSON: {rel} (linha {exc.lineno})")
+                  if suffix == ".html":
+                      for idx, blk in enumerate(json_ld_re.findall(text), start=1):
+                          raw = blk.strip()
+                          if "${" in raw:
+                              advisories.append(f"JSON_LD_DYNAMIC_TEMPLATE: {rel} (bloco #{idx})")
+                              continue
+                          try:
+                              payload = json.loads(raw)
+                          except json.JSONDecodeError as exc:
+                              violations.append(f"INVALID_JSON_LD: {rel} (bloco #{idx}, linha {exc.lineno})")
+                          else:
+                              collect_ld_types(payload, ld_types)
+
+          present = {}
+          for req in ("index.html", "llms.txt", "sitemap.xml", "catalogo.json"):
+              ok = (root / req).exists()
+              present[req] = ok
+              if not ok:
+                  advisories.append(f"SEO_GEO_FILE_ABSENT: {req}")
+          for et in ("Product", "Offer"):
+              if et not in ld_types:
+                  advisories.append(f"STATIC_JSON_LD_TYPE_NOT_FOUND: {et}")
+
+          approved = len(violations) == 0
+          print(json.dumps({
+              "approved": approved,
+              "files_scanned": files_scanned,
+              "seo_files": present,
+              "json_ld_types_found": sorted(ld_types),
+              "violations": violations,
+              "advisories": advisories,
+          }, ensure_ascii=False, indent=2))
+
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              status = "APROVADO" if approved else "REPROVADO"
+              lines = [
+                  f"## Vitrine SEO/GEO QA Gate — {status}",
+                  "",
+                  f"- **Arquivos verificados:** `{files_scanned}`",
+                  f"- **JSON-LD @type encontrados:** `{', '.join(sorted(ld_types)) or 'nenhum estatico'}`",
+                  f"- **Violacoes bloqueantes:** `{len(violations)}` | **Avisos SEO/GEO:** `{len(advisories)}`",
+              ]
+              if violations:
+                  lines.extend(["", "### Violacoes"] + [f"- {v}" for v in violations])
+              if advisories:
+                  lines.extend(["", "### Avisos"] + [f"- {a}" for a in advisories[:20]])
+              with open(summary, "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines) + "\n")
+
+          sys.exit(0 if approved else 1)
+          PY
