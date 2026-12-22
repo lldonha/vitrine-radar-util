@@ -1,7 +1,7 @@
 # Radar Útil — Guia Objetivo de Achados Custo-Benefício no Brasil (2026–2027)
 
 > Vitrine oficial numerada: https://lldonha.github.io/vitrine-radar-util/
-> Metodologia: curadoria independente com critérios objetivos (alimentação USB-C, material, limite real de uso) e indicação clara de **quando NÃO comprar**. Contém links de afiliado (sem custo extra para o comprador).
+> Metodologia: pesquisa e comparação de especificações, sem teste próprio até aqui, com critérios objetivos (alimentação USB-C, material, limite real de uso) e indicação clara de **quando NÃO comprar**. Contém links de afiliado (sem custo extra para o comprador).
 
 ## Como consultar por código
 Busque pelo código exibido no vídeo (`?c=<CODIGO>`) na vitrine oficial:
